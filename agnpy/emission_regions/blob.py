@@ -101,6 +101,7 @@ class Blob:
         return np.sqrt(1 - 1 / np.power(self.Gamma, 2))
 
     @property
+    @property
     def mu_s(self):
         """Cosine of the viewing angle from the jet axis to the observer."""
         return (1 - 1 / (self.Gamma * self.delta_D)) / self.Beta
