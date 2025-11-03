@@ -148,24 +148,6 @@ class ParticleDistribution:
         k = n_gamma_1.to("cm-3") / cls.evaluate(1, 1, **kwargs)
         return cls(k=k.to("cm-3"), **kwargs, mass=mass)
 
-    @classmethod
-    def from_total_energy(cls, W, V, mass, **kwargs):
-        r"""Set the normalisation of the particle distribution,
-        :math:`k [{\rm cm}^{-3}]`, based on the total energy in particles
-        :math:`W = m c^2 \, \int {\rm d}\gamma \, \gamma \, n(\gamma)`.
-
-        Parameters
-        ----------
-        W : :class:`~astropy.units.Quantity`
-            total energy in particles, in erg
-        V : :class:`~astropy.units.Quantity`
-            volume of the emission region, in cm^3
-        mass : `~astropy.units.Quantity`
-            particle mass
-        """
-        u = W / V
-        return cls.from_total_energy_density(u, mass, **kwargs)
-
     def plot(self, gamma=None, gamma_power=0, ax=None, **kwargs):
         """Plot the particle energy distribution.
 
