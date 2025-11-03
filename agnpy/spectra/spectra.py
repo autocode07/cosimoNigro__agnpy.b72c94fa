@@ -103,9 +103,9 @@ class ParticleDistribution:
             gamma_min = kwargs.get("gamma_min")
         if "gamma_max" in kwargs:
             gamma_max = kwargs.get("gamma_max")
-        k = n_tot / cls.integral(
+        k = cls.integral(
             cls, gamma_low=gamma_min, gamma_up=gamma_max, gamma_power=0, k=1, **kwargs
-        )
+        ) / n_tot
         return cls(k=k.to("cm-3"), **kwargs, mass=mass)
 
     @classmethod
