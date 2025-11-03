@@ -328,10 +328,6 @@ class Blob:
     def k_eq(self):
         """Equipartition parameter: ratio between totoal particle energy density
         and magnetic field energy density, Eq. 7.75 of [DermerMenon2009]_"""
-        if self._n_p is None:
-            return (self.u_e / self.U_B).to_value("")
-        else:
-            return ((self.u_e + self.u_p) / self.U_B).to_value("")
 
     @property
     def P_jet_ke(self):
