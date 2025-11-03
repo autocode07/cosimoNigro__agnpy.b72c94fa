@@ -340,9 +340,6 @@ class Blob:
         .. math::
             P_{{\rm jet},\,{\rm ke}} = 2 \pi R_{\rm b}^2 \beta \Gamma^2 c (u_{\rm e} + u_{\rm p}).
         """
-        prefactor = (
-            2 * np.pi * np.power(self.R_b, 2) * self.Beta * np.power(self.Gamma, 2) * c
-        )
         if self._n_p is None:
             return (prefactor * self.u_e).to("erg s-1")
         else:
